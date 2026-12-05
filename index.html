@@ -204,7 +204,12 @@ details.teacher>summary{cursor:pointer;font-weight:600;color:var(--navy)}
   .cmp{grid-template-columns:1fr} .trow{grid-template-columns:1fr} .card{padding:16px}
   .big{font-size:2.6rem}
 }
+/* λογότυπο φροντιστηρίου: κεφαλίδα + αχνό υπόβαθρο σε όλη τη σελίδα (φαίνεται και σε στιγμιότυπα/εκτύπωση) */
+.toplogo{height:34px;width:auto;background:#fff;border-radius:8px;padding:3px 8px}
+.homelogo{display:block;height:64px;width:auto;margin:0 0 12px}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;background:url(logo.png) 0 0/300px auto repeat;opacity:.04;transform:rotate(-12deg);transform-origin:center;width:140%;height:140%;left:-20%;top:-20%;inset:auto}
 @media print{
+  body::after{position:fixed;opacity:.06}
   .top,.foot,.noprint{display:none!important}
   body{background:#fff} .card{break-inside:avoid;border-color:#bbb}
 }
@@ -392,6 +397,7 @@ function topbar(showTimer) {
   const t1 = ex ? L(ex.title) : L(UI.title);
   const t2 = ex ? (showTimer ? L(curSec().name) : L(ex.subtitle)) : '';
   return `<div class="top">
+    <img class="toplogo" src="logo.png" alt="νεο επικεντρο φροντιστήριο">
     <div class="ttl">${t1}<small>${t2}</small></div>
     <div class="tools">
       ${showTimer ? `<button class="tbtn" onclick="S.hideTimer=!S.hideTimer;render()">${S.hideTimer ? L(UI.show) : L(UI.hide)}</button>
@@ -459,7 +465,7 @@ function home() {
   if (!S.cls || !SECS[S.cls]) {
     const cnt = k => exs.filter(e => secOf(e) === k).length;
     const tiles = Object.keys(SECS).map(k => `<button class="tile" onclick="setSec('${k}')"><span class="ic">${SECS[k].icon}</span><span class="tt">${SECS[k].el}</span><span class="muted">${k === 'lux' ? B(SECS[k].sub) : SECS[k].sub.el}</span><span class="cnt">${cnt(k)} ${k === 'lux' ? L({ fr: cnt(k) === 1 ? 'examen' : 'examens', el: cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις' }) : (cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις')}</span></button>`).join('');
-    return `<div class="wrap"><div class="card"><h1>${L(UI.title)}</h1>
+    return `<div class="wrap"><div class="card"><img class="homelogo" src="logo.png" alt="νεο επικεντρο φροντιστήριο"><h1>${L(UI.title)}</h1>
       <p style="margin:8px 0 14px;display:none">${L({ fr: '1. Choisis ta classe &nbsp;→&nbsp; 2. Choisis l\'examen &nbsp;→&nbsp; 3. Réponds et envoie ton résultat au professeur.', el: '1. Διάλεξε την τάξη σου &nbsp;→&nbsp; 2. Διάλεξε εξέταση &nbsp;→&nbsp; 3. Απάντησε και στείλε το αποτέλεσμα στον καθηγητή.' })}</p>
       ${howto}<h2 style="margin:18px 0 10px">${L({ fr: 'Choisis ta classe', el: 'Διάλεξε την τάξη σου' })}</h2><div class="tiles">${tiles}</div></div>${teacher}</div>`;
   }
