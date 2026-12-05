@@ -151,6 +151,21 @@ h1{font-size:1.5rem} h2{font-size:1.2rem} h3{font-size:1.02rem}
 .exlist{display:grid;gap:12px}
 .exitem{display:flex;gap:14px;align-items:center;justify-content:space-between;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px;width:100%}
 .exitem:hover{border-color:var(--teal)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--line);border-radius:14px;background:#fff;padding:20px;cursor:pointer;font:inherit}
+.tile:hover{border-color:var(--teal);box-shadow:0 2px 10px rgba(15,110,107,.12)}
+.tile .ic{font-size:1.8rem;font-weight:700;color:var(--teal)}
+.tile .tt{font-weight:700;color:var(--navy);font-size:1.15rem}
+.tile .cnt{margin-top:4px;font-weight:600;color:var(--teal);font-size:.9rem}
+.btn.back{padding:6px 12px}
+details.topic{border:1.5px solid var(--line);border-radius:12px;margin:10px 0;background:#fafbfc}
+details.topic>summary{cursor:pointer;padding:14px 18px;list-style:none;font-size:1.02rem}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary::before{content:'▸ ';color:var(--teal)}
+details.topic[open]>summary::before{content:'▾ '}
+details.topic>.exlist{padding:0 14px 14px}
+details.teacher{margin-top:16px}
+details.teacher>summary{cursor:pointer;font-weight:600;color:var(--navy)}
 .exitem .n{font-weight:700;color:var(--navy);font-size:1.05rem}
 .field{display:flex;align-items:center;gap:10px;margin:8px 0}
 .field input{font:inherit;width:72px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px}
@@ -283,7 +298,7 @@ function B(x, cls = '') {
 }
 
 /* ===== Κατάσταση ===== */
-const S = { name: '', tmima: '', startedAt: 0, sent: '', viewer: false, vdate: 0, vcode: '', verr: '', phase: 'home', exam: null, sec: 0, qi: 0, answers: {}, flags: {}, deadline: 0, hideTimer: false,
+const S = { name: '', tmima: '', startedAt: 0, sent: '', viewer: false, vdate: 0, vcode: '', verr: '', phase: 'home', exam: null, sec: 0, cls: '', qi: 0, answers: {}, flags: {}, deadline: 0, hideTimer: false,
             confirm: false, mins: [], secDone: [], filter: 'all', modal: null, tick: null };
 
 function startTimer() {
@@ -322,6 +337,7 @@ function isCorrect(q, a) {
 
 function openExam(id) {
   S.exam = window.EXAMS.find(e => e.id === id);
+  S.cls = secOf(S.exam);
   S.mins = S.exam.sections.map(s => s.minutes);
   S.phase = 'intro'; render();
 }
@@ -400,24 +416,63 @@ function render() {
 let _focus = null;
 function restoreFocus() { if (_focus) { const i = $('#numin'); if (i) { i.focus(); const l = i.value.length; i.setSelectionRange(l, l); } _focus = null; } }
 
+/* ===== Αρχική: επιλογή τάξης → οργανωμένη λίστα ===== */
+const SECS = {
+  lux: { icon: '🇱🇺', fr: 'Luxembourg — Physique 2CB / 2CC', el: 'Luxembourg — Physique 2CB / 2CC', sub: { fr: 'Examens et check points en français et en grec', el: 'Διαγωνίσματα και check points, δίγλωσσα (FR/ΕΛ)' } },
+  b:   { icon: 'Β΄', fr: 'Β΄ Λυκείου', el: 'Β΄ Λυκείου', sub: { fr: 'Physique — lycée grec', el: 'Φυσική Β΄ Λυκείου' } },
+  g:   { icon: 'Γ΄', fr: 'Γ΄ Λυκείου', el: 'Γ΄ Λυκείου', sub: { fr: 'Physique — lycée grec', el: 'Φυσική Γ΄ Λυκείου — Εργασίες και Θέματα Πανελλαδικών' } }
+};
+const TOPICS = { kr: 'Κρούσεις', tal: 'Ταλαντώσεις', st: 'Στερεό σώμα', ky: 'Μηχανικά κύματα', emk: 'Ηλεκτρομαγνητικά κύματα', ep: 'Επαγωγή', hm: 'Μαγνητικό πεδίο', kv: 'Κβαντική φυσική' };
+const TOPIC_ORDER = ['kr', 'tal', 'st', 'ky', 'emk', 'hm', 'ep', 'kv'];
+const secOf = e => e.lang !== 'el' ? 'lux' : /^Β/.test(e.group || '') ? 'b' : 'g';
+const nat = (a, b) => a.id.localeCompare(b.id, undefined, { numeric: true });
+function setSec(s) { S.cls = s || ''; try { history.replaceState(null, '', s ? '#s=' + s : location.pathname + location.search); } catch (e) {} render(); window.scrollTo(0, 0); }
 function home() {
-  const DEF = 'Physique 2CB/2CC — Luxembourg';
   const exs = (window.EXAMS || []).slice();
-  const groups = [...new Set(exs.map(e => e.group || DEF))].sort((a, b) => (a === DEF ? -1 : b === DEF ? 1 : a.localeCompare(b)));
+  const bi = S.cls === 'lux' || !S.cls;
   const item = e => {
     const el = e.lang === 'el';
     const n = e.sections.reduce((a, s) => a + s.questions.length, 0);
     const m = e.sections.reduce((a, s) => a + s.minutes, 0);
     const gr = el || LANG === 'el';
-    return `<button class="exitem" onclick="openExam('${e.id}')"><div><div class="n">${gr ? 'Κεφάλαιο' : 'Chapitre'} ${e.chapter} — ${el ? e.title : B(e.title)}</div>
+    return `<button class="exitem" onclick="openExam('${e.id}')"><div><div class="n">${el ? e.title : (gr ? 'Κεφάλαιο' : 'Chapitre') + ' ' + e.chapter + ' — ' + B(e.title)}</div>
       <div class="muted">${n} ${gr ? 'ερωτήσεις' : 'questions'} · ${e.sections.length} ${gr ? 'ενότητες' : 'sections'} · ${m} ${gr ? 'λεπτά' : 'min'}</div></div><span class="btn pri">${el ? 'Έναρξη' : L(UI.start)}</span></button>`;
   };
-  const items = groups.map((g, i) => `${groups.length > 1 ? `<h2 style="margin:${i ? 22 : 4}px 0 8px">${g}</h2>` : ''}<div class="exlist">${exs.filter(e => (e.group || DEF) === g).sort((a, b) => a.chapter - b.chapter).map(item).join('')}</div>`).join('');
-  return `<div class="wrap"><div class="card"><h1>${L(UI.pick)}</h1><div style="margin-top:14px">${items || '<p class="muted">—</p>'}</div></div>
-    <div class="card"><h2>${L(UI.openres)}</h2><p class="muted" style="margin:4px 0 10px">${L(UI.openhelp)}</p>
+  const list = a => `<div class="exlist">${a.map(item).join('')}</div>`;
+  const h2 = (txt, first) => `<h2 style="margin:${first ? 4 : 24}px 0 8px">${txt}</h2>`;
+  const teacher = `<details class="card teacher noprint"><summary>${L({ fr: 'Pour le professeur — ouvrir un résultat', el: 'Για τον καθηγητή — άνοιγμα αποτελέσματος' })}</summary>
+      <p class="muted" style="margin:10px 0">${L(UI.openhelp)}</p>
       <textarea id="vcode" rows="3" style="width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px" oninput="S.vcode=this.value">${esc(S.vcode)}</textarea>
       ${S.verr ? `<p style="color:var(--bad);margin:6px 0 0">${L(UI.badcode)}</p>` : ''}
-      <div style="margin-top:10px"><button class="btn pri" onclick="loadViewer(S.vcode)">${L(UI.openbtn)}</button></div></div></div>`;
+      <div style="margin-top:10px"><button class="btn pri" onclick="loadViewer(S.vcode)">${L(UI.openbtn)}</button></div></details>`;
+  if (!S.cls || !SECS[S.cls]) {
+    const cnt = k => exs.filter(e => secOf(e) === k).length;
+    const tiles = Object.keys(SECS).map(k => `<button class="tile" onclick="setSec('${k}')"><span class="ic">${SECS[k].icon}</span><span class="tt">${SECS[k].el}</span><span class="muted">${k === 'lux' ? B(SECS[k].sub) : SECS[k].sub.el}</span><span class="cnt">${cnt(k)} ${k === 'lux' ? L({ fr: cnt(k) === 1 ? 'examen' : 'examens', el: cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις' }) : (cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις')}</span></button>`).join('');
+    return `<div class="wrap"><div class="card"><h1>${L(UI.title)}</h1>
+      <p style="margin:8px 0 14px">${L({ fr: '1. Choisis ta classe &nbsp;→&nbsp; 2. Choisis l\'examen &nbsp;→&nbsp; 3. Réponds et envoie ton résultat au professeur.', el: '1. Διάλεξε την τάξη σου &nbsp;→&nbsp; 2. Διάλεξε εξέταση &nbsp;→&nbsp; 3. Απάντησε και στείλε το αποτέλεσμα στον καθηγητή.' })}</p>
+      <div class="tiles">${tiles}</div></div>${teacher}</div>`;
+  }
+  const mine = exs.filter(e => secOf(e) === S.cls);
+  let body = '';
+  if (S.cls === 'lux') {
+    const cp = mine.filter(e => /^cp-/.test(e.id)).sort((a, b) => a.chapter - b.chapter || nat(a, b));
+    const ex = mine.filter(e => !/^cp-/.test(e.id)).sort((a, b) => a.chapter - b.chapter || nat(a, b));
+    body = (ex.length ? h2(L({ fr: 'Examens', el: 'Διαγωνίσματα' }), 1) + list(ex) : '') + (cp.length ? h2(L({ fr: 'Check points (fin de cours)', el: 'Check points (τέλος μαθήματος)' }), !ex.length) + list(cp) : '');
+  } else if (S.cls === 'b') {
+    body = list(mine.sort((a, b) => a.chapter - b.chapter || nat(a, b)));
+  } else {
+    const work = mine.filter(e => /Εργασ/.test(e.group || '')).sort(nat);
+    const pan = mine.filter(e => !/Εργασ/.test(e.group || ''));
+    const byTopic = {};
+    pan.forEach(e => { const m = /^pan-([a-z]+)/.exec(e.id); const k = m ? m[1] : 'other'; (byTopic[k] = byTopic[k] || []).push(e); });
+    const keys = TOPIC_ORDER.filter(k => byTopic[k]).concat(Object.keys(byTopic).filter(k => !TOPIC_ORDER.includes(k)));
+    const open = (S.openTopic || '');
+    body = (work.length ? h2('Εργασίες', 1) + list(work) : '') +
+      (pan.length ? h2('Θέματα Πανελλαδικών ανά ενότητα', !work.length) + keys.map(k => `<details class="topic" ${open === k ? 'open' : ''} ontoggle="if(this.open)S.openTopic='${k}'"><summary><b>${TOPICS[k] || 'Άλλα'}</b> <span class="muted">· ${byTopic[k].length} ${byTopic[k].length === 1 ? 'εξέταση' : 'εξετάσεις'}</span></summary>${list(byTopic[k].sort(nat))}</details>`).join('') : '');
+  }
+  return `<div class="wrap"><div class="card"><button class="btn back" onclick="setSec('')">← ${L({ fr: 'Toutes les classes', el: 'Όλες οι τάξεις' })}</button>
+    <h1 style="margin-top:12px">${SECS[S.cls].el}</h1>
+    <div style="margin-top:6px">${body || '<p class="muted">—</p>'}</div></div>${teacher}</div>`;
 }
 
 function intro() {
@@ -664,6 +719,7 @@ function cCompute(expr, quiet) {
   catch (e) { return quiet ? null : 'Erreur'; }
 }
 
+if (location.hash.startsWith('#s=') && SECS[location.hash.slice(3)]) S.cls = location.hash.slice(3);
 render();
 if (location.hash.startsWith('#r=')) loadViewer(location.hash);
 /* άμεσο άνοιγμα εξέτασης από QR: index.html#e=<id> */
