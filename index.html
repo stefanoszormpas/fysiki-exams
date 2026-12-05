@@ -537,11 +537,12 @@ function results() {
 }
 
 /* ===== Αποστολή στον καθηγητή (Google Apps Script → Sheet + email) ===== */
+const G = x => (S.exam && typeof S.exam.title === 'object') ? B(x) : x.el;
 function sendFields() {
   if (!S.name) { try { const o = JSON.parse(localStorage.getItem('fx_student') || '{}'); S.name = o.n || ''; S.tmima = o.t || ''; } catch (e) {} }
-  return `<h3 style="margin-top:14px">Ονοματεπώνυμο</h3><div class="field"><input id="sname" style="width:280px" autocomplete="off" value="${esc(S.name)}" oninput="S.name=this.value" placeholder="π.χ. Μαρία Παπαδοπούλου"></div>
-    <h3 style="margin-top:10px">Τμήμα</h3><div class="field"><input id="stmima" style="width:140px" autocomplete="off" value="${esc(S.tmima)}" oninput="S.tmima=this.value" placeholder="π.χ. Γ1"></div>
-    <p class="muted" style="margin:6px 0 0">Στο τέλος οι απαντήσεις σου στέλνονται αυτόματα στον καθηγητή σου.</p>`;
+  return `<h3 style="margin-top:14px">${G({fr:'Nom et prénom',el:'Ονοματεπώνυμο'})}</h3><div class="field"><input id="sname" style="width:280px" autocomplete="off" value="${esc(S.name)}" oninput="S.name=this.value" placeholder="π.χ. Μαρία Παπαδοπούλου"></div>
+    <h3 style="margin-top:10px">${G({fr:'Classe',el:'Τμήμα'})}</h3><div class="field"><input id="stmima" style="width:140px" autocomplete="off" value="${esc(S.tmima)}" oninput="S.tmima=this.value" placeholder="π.χ. Γ1"></div>
+    <p class="muted" style="margin:6px 0 0">${G({fr:'À la fin, tes réponses sont envoyées automatiquement à ton professeur.',el:'Στο τέλος οι απαντήσεις σου στέλνονται αυτόματα στον καθηγητή σου.'})}</p>`;
 }
 const ansText = (q, a) => {
   if (a === undefined || a === null || (Array.isArray(a) && !a.length) || (q.type === 'numeric' && String(a).trim() === '')) return '';
@@ -572,11 +573,11 @@ async function sendResult() {
   if (S.phase === 'results') render();
 }
 function sendCard() {
-  const msg = S.sent === 'ok' ? '<b style="color:var(--ok, #1b7f4b)">✓ Οι απαντήσεις σου στάλθηκαν στον καθηγητή σου.</b>'
-    : S.sent === 'err' ? '<b style="color:var(--bad)">Δεν έγινε η αποστολή.</b> Έλεγξε τη σύνδεση στο ίντερνετ και πάτησε «Αποστολή ξανά».'
-    : 'Αποστολή των απαντήσεων στον καθηγητή…';
-  return `<div class="card noprint"><h2>Αποστολή στον καθηγητή</h2><p style="margin:6px 0 0">${msg}</p>
-    ${S.sent === 'err' ? `<div style="margin-top:10px"><button class="btn pri" onclick="sendResult()">Αποστολή ξανά</button></div>` : ''}</div>`;
+  const msg = S.sent === 'ok' ? '<b style="color:var(--ok, #1b7f4b)">✓ ' + G({fr:'Tes réponses ont été envoyées à ton professeur.',el:'Οι απαντήσεις σου στάλθηκαν στον καθηγητή σου.'}) + '</b>'
+    : S.sent === 'err' ? '<b style="color:var(--bad)">' + G({fr:'L\'envoi a échoué.',el:'Δεν έγινε η αποστολή.'}) + '</b> ' + G({fr:'Vérifie ta connexion internet et clique sur « Envoyer à nouveau ».',el:'Έλεγξε τη σύνδεση στο ίντερνετ και πάτησε «Αποστολή ξανά».'})
+    : G({fr:'Envoi des réponses à ton professeur…',el:'Αποστολή των απαντήσεων στον καθηγητή…'});
+  return `<div class="card noprint"><h2>${G({fr:'Envoi au professeur',el:'Αποστολή στον καθηγητή'})}</h2><p style="margin:6px 0 0">${msg}</p>
+    ${S.sent === 'err' ? `<div style="margin-top:10px"><button class="btn pri" onclick="sendResult()">${G({fr:'Envoyer à nouveau',el:'Αποστολή ξανά'})}</button></div>` : ''}</div>`;
 }
 
 /* ===== Κωδικός αποτελεσμάτων ===== */
