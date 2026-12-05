@@ -158,6 +158,10 @@ h1{font-size:1.5rem} h2{font-size:1.2rem} h3{font-size:1.02rem}
 .tile .tt{font-weight:700;color:var(--navy);font-size:1.15rem}
 .tile .cnt{margin-top:4px;font-weight:600;color:var(--teal);font-size:.9rem}
 .btn.back{padding:6px 12px}
+.howto{background:#fff8ec;border:2px solid var(--amber);border-radius:14px;padding:16px 20px;margin:4px 0 6px}
+.howto h2{margin:0 0 8px;color:var(--navy)}
+.howto ol{margin:0;padding-left:22px}.howto li{margin:7px 0}
+.howto-mini{background:#fff8ec;border-left:4px solid var(--amber);padding:8px 12px;border-radius:6px;margin:8px 0 12px}
 details.topic{border:1.5px solid var(--line);border-radius:12px;margin:10px 0;background:#fafbfc}
 details.topic>summary{cursor:pointer;padding:14px 18px;list-style:none;font-size:1.02rem}
 details.topic>summary::-webkit-details-marker{display:none}
@@ -345,7 +349,7 @@ const SENDS = () => !!(S.exam && window.EXAM_ENDPOINT && window.SEND_EXAMS && wi
 function beginExam() {
   if (SENDS()) {
     const nm = (($('#sname') || {}).value || '').trim().replace(/\s+/g, ' '), tm = (($('#stmima') || {}).value || '').trim();
-    if (nm.split(' ').length < 2) { alert('Γράψε ονοματεπώνυμο (όνομα και επώνυμο) για να σταλούν οι απαντήσεις σου στον καθηγητή.'); return; }
+    if (nm.split(' ').length < 2) { alert(G({ fr: 'Écris ton nom et prénom pour que tes réponses soient envoyées à ton professeur.', el: 'Γράψε ονοματεπώνυμο (όνομα και επώνυμο) για να σταλούν οι απαντήσεις σου στον καθηγητή.' }).replace(/<[^>]*>/g, '')); return; }
     S.name = nm; S.tmima = tm;
     try { localStorage.setItem('fx_student', JSON.stringify({ n: nm, t: tm })); } catch (e) {}
   }
@@ -440,6 +444,13 @@ function home() {
   };
   const list = a => `<div class="exlist">${a.map(item).join('')}</div>`;
   const h2 = (txt, first) => `<h2 style="margin:${first ? 4 : 24}px 0 8px">${txt}</h2>`;
+  const howto = `<div class="howto"><h2>${L({ fr: 'Comment ça marche ?', el: 'Πώς δουλεύει;' })}</h2><ol>
+      <li>${B({ fr: 'Choisis ta classe, puis l\'examen.', el: 'Διάλεξε την τάξη σου και μετά την εξέταση.' })}</li>
+      <li>${B({ fr: 'Écris ton <b>nom et prénom</b> (obligatoire) et ta <b>classe</b> au début : c\'est ainsi que ton professeur reconnaît ton résultat.', el: 'Γράψε το <b>ονοματεπώνυμο</b> (υποχρεωτικό) και το <b>τμήμα</b> σου στην αρχή: έτσι αναγνωρίζει ο καθηγητής το αποτέλεσμά σου.' })}</li>
+      <li>${B({ fr: 'Prends un stylo et ton cahier : fais les calculs sur papier, puis réponds sur l\'écran. Chaque section est chronométrée.', el: 'Έχε μαζί σου στυλό και τετράδιο: κάνε τις πράξεις στο χαρτί και μετά απάντησε στην οθόνη. Κάθε ενότητα έχει χρονόμετρο.' })}</li>
+      <li>${B({ fr: 'À la fin, tes réponses sont <b>envoyées automatiquement à ton professeur</b> : tu n\'as rien à envoyer toi-même. Attends le message vert « ✓ Tes réponses ont été envoyées ».', el: 'Στο τέλος οι απαντήσεις σου <b>στέλνονται αυτόματα στον καθηγητή σου</b>: δεν χρειάζεται να στείλεις τίποτα εσύ. Περίμενε το πράσινο μήνυμα «✓ Οι απαντήσεις σου στάλθηκαν».' })}</li>
+      <li>${B({ fr: 'Si le message est rouge (« L\'envoi a échoué ») : vérifie ta connexion et clique sur « Envoyer à nouveau ». Si ça ne marche toujours pas, fais une <b>capture d\'écran</b> de ton résultat et envoie-la à ton professeur (chat / Classroom).', el: 'Αν το μήνυμα είναι κόκκινο («Δεν έγινε η αποστολή»): έλεγξε το ίντερνετ και πάτα «Αποστολή ξανά». Αν δεν δουλέψει ούτε τότε, τράβηξε <b>στιγμιότυπο οθόνης</b> του αποτελέσματος και στείλ\'το στον καθηγητή σου (chat / Classroom).' })}</li>
+      <li>${B({ fr: 'Lis les explications de tes erreurs et note dans ton cahier ce que tu n\'as pas compris.', el: 'Διάβασε τις εξηγήσεις στα λάθη σου και σημείωσε στο τετράδιο ό,τι δεν κατάλαβες.' })}</li></ol></div>`;
   const teacher = `<details class="card teacher noprint"><summary>${L({ fr: 'Pour le professeur — ouvrir un résultat', el: 'Για τον καθηγητή — άνοιγμα αποτελέσματος' })}</summary>
       <p class="muted" style="margin:10px 0">${L(UI.openhelp)}</p>
       <textarea id="vcode" rows="3" style="width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px" oninput="S.vcode=this.value">${esc(S.vcode)}</textarea>
@@ -449,8 +460,8 @@ function home() {
     const cnt = k => exs.filter(e => secOf(e) === k).length;
     const tiles = Object.keys(SECS).map(k => `<button class="tile" onclick="setSec('${k}')"><span class="ic">${SECS[k].icon}</span><span class="tt">${SECS[k].el}</span><span class="muted">${k === 'lux' ? B(SECS[k].sub) : SECS[k].sub.el}</span><span class="cnt">${cnt(k)} ${k === 'lux' ? L({ fr: cnt(k) === 1 ? 'examen' : 'examens', el: cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις' }) : (cnt(k) === 1 ? 'εξέταση' : 'εξετάσεις')}</span></button>`).join('');
     return `<div class="wrap"><div class="card"><h1>${L(UI.title)}</h1>
-      <p style="margin:8px 0 14px">${L({ fr: '1. Choisis ta classe &nbsp;→&nbsp; 2. Choisis l\'examen &nbsp;→&nbsp; 3. Réponds et envoie ton résultat au professeur.', el: '1. Διάλεξε την τάξη σου &nbsp;→&nbsp; 2. Διάλεξε εξέταση &nbsp;→&nbsp; 3. Απάντησε και στείλε το αποτέλεσμα στον καθηγητή.' })}</p>
-      <div class="tiles">${tiles}</div></div>${teacher}</div>`;
+      <p style="margin:8px 0 14px;display:none">${L({ fr: '1. Choisis ta classe &nbsp;→&nbsp; 2. Choisis l\'examen &nbsp;→&nbsp; 3. Réponds et envoie ton résultat au professeur.', el: '1. Διάλεξε την τάξη σου &nbsp;→&nbsp; 2. Διάλεξε εξέταση &nbsp;→&nbsp; 3. Απάντησε και στείλε το αποτέλεσμα στον καθηγητή.' })}</p>
+      ${howto}<h2 style="margin:18px 0 10px">${L({ fr: 'Choisis ta classe', el: 'Διάλεξε την τάξη σου' })}</h2><div class="tiles">${tiles}</div></div>${teacher}</div>`;
   }
   const mine = exs.filter(e => secOf(e) === S.cls);
   let body = '';
@@ -472,6 +483,7 @@ function home() {
   }
   return `<div class="wrap"><div class="card"><button class="btn back" onclick="setSec('')">← ${L({ fr: 'Toutes les classes', el: 'Όλες οι τάξεις' })}</button>
     <h1 style="margin-top:12px">${SECS[S.cls].el}</h1>
+    <p class="howto-mini">${B({ fr: 'Remplis ton nom et ta classe, réponds à toutes les questions : à la fin, tes réponses sont envoyées <b>automatiquement</b> à ton professeur.', el: 'Γράψε όνομα και τμήμα, απάντησε σε όλες τις ερωτήσεις: στο τέλος οι απαντήσεις στέλνονται <b>αυτόματα</b> στον καθηγητή σου.' })}</p>
     <div style="margin-top:6px">${body || '<p class="muted">—</p>'}</div></div>${teacher}</div>`;
 }
 
