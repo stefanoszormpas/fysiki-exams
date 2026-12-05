@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Εργασία: Ορμή — Devoir : Quantité de mouvement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root{
+    --navy:#1c3a5e; --navy-light:#2e5580;
+    --teal:#0f6e6b; --teal-light:#e5f4f3;
+    --amber:#a9631a; --amber-light:#fbf0e2;
+    --ink:#1c1c1c; --paper:#fbfaf7; --rule:#c9cdd3; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;}
+  h1,h2,h3,h4{font-family:'Source Serif 4',serif;color:var(--navy);margin-top:0;}
+  .doc-header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 32px;border-bottom:3px solid var(--navy);background:var(--card);flex-wrap:wrap;gap:8px;}
+  .doc-header .left{font-weight:600;}
+  .doc-header .right{font-weight:700;color:var(--navy);}
+  .titleblock{max-width:900px;margin:0 auto;padding:36px 32px 12px;}
+  .titleblock .eyebrow{color:var(--teal);font-weight:600;font-size:0.95rem;margin-bottom:4px;}
+  .titleblock h1{font-size:2rem;}
+  .titleblock .subtitle{color:#555;font-size:1.05rem;margin-top:4px;}
+  .lang-toggle{position:sticky;top:0;z-index:50;background:var(--navy);display:flex;justify-content:center;}
+  .lang-toggle button{font-family:'Inter',sans-serif;font-weight:600;font-size:0.9rem;padding:10px 22px;background:transparent;color:#cfe0ef;border:none;cursor:pointer;border-bottom:3px solid transparent;}
+  .lang-toggle button.active{color:#fff;border-bottom:3px solid var(--amber);}
+  main{max-width:900px;margin:0 auto;padding:12px 32px 60px;}
+  section.phase{background:var(--card);border-left:5px solid var(--navy);border-radius:4px;padding:22px 26px;margin:26px 0;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+  section.phase h2{font-size:1.35rem;margin-bottom:10px;}
+  section.phase h3{font-size:1.05rem;color:var(--navy-light);margin-top:18px;margin-bottom:6px;}
+  .checkpoint{background:var(--teal-light);border-left:5px solid var(--teal);border-radius:4px;padding:16px 22px;margin:18px 0;}
+  .checkpoint .tag{color:var(--teal);font-weight:700;font-size:0.85rem;margin-bottom:6px;display:block;}
+  .exercise{background:var(--amber-light);border-left:5px solid var(--amber);border-radius:4px;padding:18px 22px;margin:18px 0;}
+  .exercise .tag{color:var(--amber);font-weight:700;font-size:0.85rem;margin-bottom:6px;display:block;}
+  .lang-fr{display:block;} .lang-el{display:none;}
+  body.show-fr .lang-fr{display:block;} body.show-fr .lang-el{display:none;}
+  body.show-el .lang-fr{display:none;} body.show-el .lang-el{display:block;}
+  body.show-both .lang-fr, body.show-both .lang-el{display:block;}
+  body.show-both .lang-el{border-top:1px dashed var(--rule);margin-top:8px;padding-top:8px;font-style:italic;color:#444;}
+  ul,ol{padding-left:22px;} li{margin-bottom:6px;}
+  .formula-box{background:#f3f6fa;border:1px solid var(--rule);border-radius:4px;padding:12px 18px;margin:12px 0;text-align:center;}
+  table.chars{width:100%;border-collapse:collapse;margin:12px 0;}
+  table.chars th, table.chars td{border:1px solid var(--rule);padding:8px 10px;text-align:left;font-size:0.95rem;}
+  table.chars th{background:#eef2f6;color:var(--navy);}
+  .glossary-table{width:100%;border-collapse:collapse;margin-top:8px;}
+  .glossary-table th{background:var(--navy);color:#fff;padding:8px 12px;text-align:left;font-weight:600;}
+  .glossary-table td{padding:8px 12px;border-bottom:1px solid var(--rule);}
+  .glossary-table tr:nth-child(even) td{background:#f4f6f8;}
+  svg.diagram{width:100%;max-width:560px;display:block;margin:16px auto;}
+  .note-g{color:#777;font-size:0.88rem;font-style:italic;}
+  footer{text-align:center;padding:18px;color:#777;font-size:0.85rem;border-top:1px solid var(--rule);}
+
+  .badge{display:inline-block;font-size:0.72rem;font-weight:700;padding:1px 8px;border-radius:10px;font-style:normal;vertical-align:middle;margin-right:6px;}
+  .badge.bk{background:#e6e9f5;color:#33407a;} .badge.own{background:var(--teal-light);color:var(--teal);}
+  nav.toc{max-width:900px;margin:0 auto;padding:14px 32px 0;display:flex;flex-wrap:wrap;gap:8px;}
+  nav.toc a{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:4px 14px;color:var(--navy);text-decoration:none;font-weight:600;font-size:0.88rem;}
+  nav.toc a:hover{background:var(--navy);color:#fff;}
+  .lang-toggle button.all{margin-left:24px;border:1px solid #6f8fb0;border-radius:4px;margin-top:6px;margin-bottom:6px;padding:4px 14px;color:#fff;}
+  .defbox{display:flex;gap:20px;align-items:center;background:#dbe3f3;border-radius:4px;padding:14px 20px;margin:14px 0;}
+  .defbox-text{flex:1;min-width:0;} .defbox-fig{flex:0 0 200px;} .defbox .formula-box{background:#eef2fa;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:10px 0;}
+  figure.fig{margin:12px auto;text-align:center;} figure.fig img{max-width:100%;height:auto;display:block;margin:0 auto;border-radius:3px;}
+  figure.fig figcaption{font-size:0.82rem;color:#555;margin-top:4px;}
+  .defbox-fig figure.fig, .two-col figure.fig{margin:4px auto;}
+  figure.fig.tall img{max-width:230px;}
+  .keybox{background:#fff7e6;border:1px solid #e8c98a;border-left:5px solid var(--amber);border-radius:4px;padding:12px 18px;margin:16px 0;}
+  details.answer{margin-top:12px;background:#f3f8f7;border:1px solid #bcdad8;border-radius:4px;padding:0;}
+  details.answer>summary{cursor:pointer;font-weight:700;color:var(--teal);padding:8px 14px;}
+  details.answer[open]>summary{border-bottom:1px solid #bcdad8;}
+  details.answer>*:not(summary){margin-left:16px;margin-right:16px;}
+  details.answer>.lang-fr,details.answer>.lang-el{padding-top:8px;}
+  details.answer{padding-bottom:8px;}
+  .exercise.worked{background:#f1f5fb;border-left-color:var(--navy);} .exercise.worked .tag{color:var(--navy);}
+  .exercise .exnum{display:block;}
+  h4{font-family:'Source Serif 4',serif;color:var(--navy-light);margin:16px 0 6px;font-size:1rem;}
+  body.show-fr td.lang-fr,body.show-fr th.lang-fr,body.show-el td.lang-el,body.show-el th.lang-el,body.show-both td.lang-fr,body.show-both th.lang-fr,body.show-both td.lang-el,body.show-both th.lang-el{display:table-cell;border-top:1px solid var(--rule);margin:0;padding:8px 10px;}
+  body.show-el td.lang-fr,body.show-el th.lang-fr,body.show-fr td.lang-el,body.show-fr th.lang-el{display:none;}
+  body.show-both td.lang-el{font-style:italic;color:#444;}
+  details.answer table.chars{width:calc(100% - 32px);font-size:0.88rem;}
+  table.chars td{vertical-align:top;}
+  @media(max-width:700px){.defbox{flex-direction:column;}.defbox-fig{flex:none;width:60%;}.two-col{grid-template-columns:1fr;}.titleblock,main,nav.toc{padding-left:16px;padding-right:16px;}}
+  @media print{.lang-toggle,nav.toc{display:none;}details.answer{break-inside:avoid;}}
+
+  .stars{color:#a9631a;font-weight:700;letter-spacing:2px;margin-left:8px;}
+  .data{background:#f3f6fa;border:1px dashed #9fb3c8;border-radius:4px;padding:8px 14px;margin:10px 0;font-size:0.93rem;}
+  .recap td,.recap th{font-size:0.93rem;}
+  ol.q{padding-left:22px;} ol.q>li{margin-bottom:6px;}
+  .exercise .lang-fr ol.q, .exercise .lang-el ol.q{margin:6px 0;}
+</style>
+</head>
+<body class="show-both">
+<div class="doc-header"><span class="left">Ζορμπάς Στέφανος — Φυσικομαθηματικός</span><span class="right">Νέο Επίκεντρο · neoepikentro.com</span></div>
+<div class="titleblock">
+  <div class="eyebrow">Physique 2CB / 2CC — Chapitre 2 · §3</div>
+  <h1>Εργασία για το σπίτι <span style="color:#888;font-weight:400;">/ Devoir à la maison</span></h1>
+  <p class="subtitle">Ορμή / Quantité de mouvement · 9 ασκήσεις αυξανόμενης δυσκολίας (★ → ★★★)</p>
+</div>
+<div class="lang-toggle">
+  <button data-mode="fr">Français</button><button data-mode="el">Ελληνικά</button><button data-mode="both" class="active">Και τα δύο</button><button id="toggleAll" class="all">Όλες οι απαντήσεις</button>
+</div>
+<main>
+<section class="phase">
+  <h2>Οδηγίες <span class="lang-fr" style="color:#888;font-weight:400;font-size:1rem;">/ Consignes</span></h2>
+  <div class="lang-fr"><ul><li>Résous chaque exercice <strong>sur ta feuille</strong> (schéma, formule, application numérique avec unité), <em>avant</em> d’ouvrir les réponses.</li><li>Les réponses se trouvent à la fin de chaque exercice : clique sur « Réponses ». Utilise-les pour te corriger, pas pour copier.</li><li>Utilise \(g=10\ \text{m/s}^2\). Les valeurs des sinus et cosinus utiles sont données dans les énoncés. Le poids est noté \(w=mg\).</li></ul></div>
+  <div class="lang-el"><ul><li>Λύσε κάθε άσκηση <strong>στο τετράδιό σου</strong> (σχήμα, τύπος, αριθμητική εφαρμογή με μονάδα), <em>πριν</em> ανοίξεις τις απαντήσεις.</li><li>Οι απαντήσεις βρίσκονται στο τέλος κάθε άσκησης: πάτα «Απαντήσεις». Χρησιμοποίησέ τες για να διορθωθείς, όχι για να αντιγράψεις.</li><li>Χρησιμοποίησε \(g=10\ \text{m/s}^2\). Οι τιμές των ημιτόνων και συνημιτόνων που χρειάζονται δίνονται στις εκφωνήσεις. Το βάρος συμβολίζεται \(w=mg\).</li></ul></div>
+  <div class="keybox"><div class="lang-fr"><strong>Rappel :</strong> \(\vec p=m\vec v\) [kg·m/s] · \(\Delta\vec p=\vec F_{res}\,\Delta t\) [N·s] · \(E_c=\tfrac12mv^2\) · TEC : \(W_{res}=\Delta E_c\) · \(1\ \text{N·s}=1\ \text{kg·m/s}\).</div>
+  <div class="lang-el"><strong>Υπενθύμιση:</strong> \(\vec p=m\vec v\) [kg·m/s] · \(\Delta\vec p=\vec F_{ολ}\,\Delta t\) [N·s] · \(E_κ=\tfrac12mv^2\) · ΘΜΚΕ: \(W_{ολ}=\Delta E_κ\) · \(1\ \text{N·s}=1\ \text{kg·m/s}\).</div></div>
+</section>
+<section class="phase" id="exo">
+<div class="exercise" id="ex1">
+  <span class="tag">Exercice 1 · Άσκηση 1 <span class="stars">★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Deux corps, même p, même Ec ?</span><span class="lang-el">Δύο σώματα: ίδια ορμή, ίδια κινητική ενέργεια;</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Corps A : \(m_A=2\ \text{kg}\), \(v_A=6\ \text{m/s}\). Corps B : \(m_B=3\ \text{kg}\), \(v_B=4\ \text{m/s}\) (même direction).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Σώμα Α: \(m_A=2\ \text{kg}\), \(v_A=6\ \text{m/s}\). Σώμα Β: \(m_B=3\ \text{kg}\), \(v_B=4\ \text{m/s}\) (ίδια διεύθυνση).</div>
+  
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer la quantité de mouvement de chaque corps.</li><li>Calculer l’énergie cinétique de chaque corps.</li><li>Chaque corps est arrêté par une force de freinage constante de norme \(F=6\ \text{N}\). Calculer la durée de freinage de chacun (à l’aide de \(\Delta p=F\Delta t\)).</li><li>Calculer la distance de freinage de chacun (à l’aide du TEC).</li><li>Conclure : quelle grandeur détermine la <em>durée</em> d’arrêt et quelle grandeur détermine la <em>distance</em> d’arrêt ?</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε την ορμή κάθε σώματος.</li><li>Υπολόγισε την κινητική ενέργεια κάθε σώματος.</li><li>Κάθε σώμα σταματά με σταθερή δύναμη πέδησης μέτρου \(F=6\ \text{N}\). Υπολόγισε τη διάρκεια πέδησης του καθενός (με \(\Delta p=F\Delta t\)).</li><li>Υπολόγισε την απόσταση πέδησης του καθενός (με το ΘΜΚΕ).</li><li>Συμπέρανε: ποιο μέγεθος καθορίζει τη <em>διάρκεια</em> και ποιο την <em>απόσταση</em> ακινητοποίησης;</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(p_A=2\cdot 6=12\ \text{kg·m/s}\) ; \(p_B=3\cdot 4=12\ \text{kg·m/s}\) : <strong>égales</strong>.</li><li>\(E_{cA}=\tfrac12\cdot 2\cdot 6^2=36\ \text{J}\) ; \(E_{cB}=\tfrac12\cdot 3\cdot 4^2=24\ \text{J}\).</li><li>\(\Delta t=\dfrac{|\Delta p|}{F}=\dfrac{12}{6}=2\ \text{s}\) pour les deux (même \(p\), même \(F\)).</li><li>TEC : \(-F\,d=0-E_c\Rightarrow d=E_c/F\) : \(d_A=36/6=6\ \text{m}\) ; \(d_B=24/6=4\ \text{m}\).</li><li>La <strong>quantité de mouvement</strong> fixe la durée (\(\Delta t=p/F\)) ; l’<strong>énergie cinétique</strong> fixe la distance (\(d=E_c/F\)).</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(p_A=2\cdot 6=12\ \text{kg·m/s}\)· \(p_B=3\cdot 4=12\ \text{kg·m/s}\): <strong>ίσες</strong>.</li><li>\(E_{κA}=\tfrac12\cdot 2\cdot 6^2=36\ \text{J}\)· \(E_{κB}=\tfrac12\cdot 3\cdot 4^2=24\ \text{J}\).</li><li>\(\Delta t=\dfrac{|\Delta p|}{F}=\dfrac{12}{6}=2\ \text{s}\) και για τα δύο (ίδια \(p\), ίδια \(F\)).</li><li>ΘΜΚΕ: \(-F\,d=0-E_κ\Rightarrow d=E_κ/F\): \(d_A=36/6=6\ \text{m}\)· \(d_B=24/6=4\ \text{m}\).</li><li>Η <strong>ορμή</strong> καθορίζει τη διάρκεια (\(\Delta t=p/F\))· η <strong>κινητική ενέργεια</strong> καθορίζει την απόσταση (\(d=E_κ/F\)).</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex2">
+  <span class="tag">Exercice 2 · Άσκηση 2 <span class="stars">★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Un système de plusieurs chariots</span><span class="lang-el">Σύστημα με πολλά καροτσάκια</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Sur un rail horizontal (axe \(x\) orienté vers la droite) : A (\(2\ \text{kg}\), \(+5\ \text{m/s}\)), B (\(3\ \text{kg}\), \(-2\ \text{m/s}\)), C (\(1\ \text{kg}\), \(-4\ \text{m/s}\)).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Σε οριζόντια ράγα (άξονας \(x\) προς τα δεξιά): Α (\(2\ \text{kg}\), \(+5\ \text{m/s}\)), Β (\(3\ \text{kg}\), \(-2\ \text{m/s}\)), Γ (\(1\ \text{kg}\), \(-4\ \text{m/s}\)).</div>
+  
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer la quantité de mouvement (avec son signe) de chaque chariot.</li><li>Calculer la quantité de mouvement totale du système A + B + C. Que vaut la vitesse de son centre d’inertie ?</li><li>Calculer l’énergie cinétique totale. Un système peut-il avoir \(\vec p_{tot}=\vec 0\) et une énergie cinétique non nulle ? Pourquoi ?</li><li>Un quatrième chariot D de masse \(5\ \text{kg}\) est ajouté. Quelle vitesse doit-il avoir pour que la quantité de mouvement totale des quatre soit \(+10\ \text{kg·m/s}\) ?</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε την ορμή (με το πρόσημό της) κάθε καροτσιού.</li><li>Υπολόγισε τη συνολική ορμή του συστήματος Α + Β + Γ. Πόση είναι η ταχύτητα του κέντρου αδράνειάς του;</li><li>Υπολόγισε τη συνολική κινητική ενέργεια. Μπορεί ένα σύστημα να έχει \(\vec p_{ολ}=\vec 0\) και μη μηδενική κινητική ενέργεια; Γιατί;</li><li>Προστίθεται τέταρτο καροτσάκι Δ μάζας \(5\ \text{kg}\). Ποια ταχύτητα πρέπει να έχει ώστε η ολική ορμή των τεσσάρων να είναι \(+10\ \text{kg·m/s}\);</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(p_A=+10\) ; \(p_B=-6\) ; \(p_C=-4\) (kg·m/s).</li><li>\(p_{tot}=10-6-4=0\). \(v_G=p_{tot}/M=0/6=0\) : le centre d’inertie est immobile.</li><li>\(E_c=\tfrac12\cdot2\cdot25+\tfrac12\cdot3\cdot4+\tfrac12\cdot1\cdot16=25+6+8=39\ \text{J}\). <strong>Oui</strong> : \(\vec p\) est un vecteur (les signes se compensent) alors que \(E_c\) est une somme de termes positifs.</li><li>\(p_{ABC}+p_D=10\Rightarrow p_D=10\Rightarrow v_D=10/5=+2\ \text{m/s}\) (vers la droite).</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(p_A=+10\)· \(p_B=-6\)· \(p_Γ=-4\) (kg·m/s).</li><li>\(p_{ολ}=10-6-4=0\). \(v_G=p_{ολ}/M=0/6=0\): το κέντρο αδράνειας είναι ακίνητο.</li><li>\(E_κ=\tfrac12\cdot2\cdot25+\tfrac12\cdot3\cdot4+\tfrac12\cdot1\cdot16=25+6+8=39\ \text{J}\). <strong>Ναι</strong>: η ορμή είναι διάνυσμα (τα πρόσημα αλληλοεξουδετερώνονται), ενώ η \(E_κ\) είναι άθροισμα θετικών όρων.</li><li>\(p_{ΑΒΓ}+p_Δ=10\Rightarrow p_Δ=10\Rightarrow v_Δ=10/5=+2\ \text{m/s}\) (προς τα δεξιά).</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex3">
+  <span class="tag">Exercice 3 · Άσκηση 3 <span class="stars">★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Deux quantités de mouvement perpendiculaires</span><span class="lang-el">Δύο κάθετες ορμές</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Un bloc A (\(3\ \text{kg}\)) glisse vers l’est à \(2\ \text{m/s}\) ; un bloc B (\(2\ \text{kg}\)) glisse vers le nord à \(4\ \text{m/s}\). On donne : \(\sin53^\circ=0{,}8\) ; \(\cos53^\circ=0{,}6\) ; \(\tan53^\circ=\tfrac43\).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Ένα σώμα Α (\(3\ \text{kg}\)) κινείται προς την ανατολή με \(2\ \text{m/s}\)· ένα σώμα Β (\(2\ \text{kg}\)) κινείται προς το βορρά με \(4\ \text{m/s}\). Δίνονται: \(\sin53^\circ=0{,}8\)· \(\cos53^\circ=0{,}6\)· \(\tan53^\circ=\tfrac43\).</div>
+  <figure class="fig"><svg class="diagram" viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif" role="img" aria-label="Somme vectorielle de deux quantités de mouvement perpendiculaires"><defs>
+<marker id="mr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#c0392b"/></marker>
+<marker id="mp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#7b4fa0"/></marker>
+<marker id="mn" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#1c3a5e"/></marker>
+<marker id="mt" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#0f6e6b"/></marker>
+</defs><line x1="70" y1="350" x2="310" y2="350" stroke="#c0392b" stroke-width="3.5" marker-end="url(#mr)"/><line x1="310" y1="350" x2="310" y2="30" stroke="#0f6e6b" stroke-width="3.5" marker-end="url(#mt)"/><line x1="70" y1="350" x2="310" y2="30" stroke="#7b4fa0" stroke-width="3.5" stroke-dasharray="8 5" marker-end="url(#mp)"/><rect x="294" y="334" width="16" height="16" fill="none" stroke="#555"/><text x="190" y="376" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b">p_A = 6 kg·m/s  (Est / Ανατολή)</text><text x="322" y="190" font-size="15" font-weight="700" fill="#0f6e6b">p_B = 8</text><text x="322" y="210" font-size="13" fill="#0f6e6b">(Nord / Βορράς)</text><text x="175" y="200" font-size="15" font-weight="700" fill="#7b4fa0" text-anchor="middle" transform="rotate(-53.1 175 200)">p = ?</text><path d="M130,350 A60,60 0 0 0 106,302" fill="none" stroke="#555" stroke-width="1.5"/><text x="136" y="336" font-size="14" font-style="italic">α</text></svg><figcaption><span class="badge own">σχήμα</span>δικό μας σχήμα · \(\vec p=\vec p_A+\vec p_B\)</figcaption></figure>
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer \(p_A\) et \(p_B\).</li><li>Calculer la norme de la quantité de mouvement totale \(\vec p=\vec p_A+\vec p_B\).</li><li>Déterminer l’angle \(\alpha\) entre \(\vec p\) et la direction est.</li><li>Pourquoi \(p\ne p_A+p_B\) ? Quelle est la vitesse du centre d’inertie du système (norme) ?</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε τις \(p_A\) και \(p_B\).</li><li>Υπολόγισε το μέτρο της ολικής ορμής \(\vec p=\vec p_A+\vec p_B\).</li><li>Βρες τη γωνία \(\alpha\) ανάμεσα στην \(\vec p\) και τη διεύθυνση προς την ανατολή.</li><li>Γιατί \(p\ne p_A+p_B\); Πόση είναι η ταχύτητα του κέντρου αδράνειας του συστήματος (μέτρο);</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(p_A=3\cdot 2=6\) ; \(p_B=2\cdot 4=8\) (kg·m/s).</li><li>Vecteurs perpendiculaires : \(p=\sqrt{6^2+8^2}=\sqrt{100}=10\ \text{kg·m/s}\).</li><li>\(\cos\alpha=p_A/p=6/10=0{,}6\) (ou \(\tan\alpha=8/6=4/3\)) \(\Rightarrow\alpha=53^\circ\) (vers le nord-est).</li><li>La quantité de mouvement est un <em>vecteur</em> : on additionne vectoriellement (\(6+8=14\ne10\)). \(v_G=p/M=10/5=2\ \text{m/s}\), dans la direction de \(\vec p\).</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(p_A=3\cdot 2=6\)· \(p_B=2\cdot 4=8\) (kg·m/s).</li><li>Κάθετα διανύσματα: \(p=\sqrt{6^2+8^2}=\sqrt{100}=10\ \text{kg·m/s}\).</li><li>\(\cos\alpha=p_A/p=6/10=0{,}6\) (ή \(\tan\alpha=8/6=4/3\)) \(\Rightarrow\alpha=53^\circ\) (προς βορειοανατολικά).</li><li>Η ορμή είναι <em>διάνυσμα</em>: προσθέτουμε διανυσματικά (\(6+8=14\ne10\)). \(v_G=p/M=10/5=2\ \text{m/s}\), με τη διεύθυνση της \(\vec p\).</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex4">
+  <span class="tag">Exercice 4 · Άσκηση 4 <span class="stars">★★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Une force variable : le graphique F(t)</span><span class="lang-el">Μεταβλητή δύναμη: το διάγραμμα F(t)</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Une balle de \(m=0{,}4\ \text{kg}\) reçoit une force horizontale dont la norme varie selon le graphique (de 0 à 20 N en 0,1 s, puis 20 N pendant 0,3 s, puis retour à 0 en 0,1 s).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Μια μπάλα μάζας \(m=0{,}4\ \text{kg}\) δέχεται οριζόντια δύναμη της οποίας το μέτρο μεταβάλλεται όπως στο διάγραμμα (από 0 σε 20 N σε 0,1 s, μετά 20 N για 0,3 s και επιστροφή στο 0 σε 0,1 s).</div>
+  <figure class="fig"><svg class="diagram" viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif" role="img" aria-label="Graphique F(t) trapézoïdal"><defs>
+<marker id="mr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#c0392b"/></marker>
+<marker id="mp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#7b4fa0"/></marker>
+<marker id="mn" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#1c3a5e"/></marker>
+<marker id="mt" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#0f6e6b"/></marker>
+</defs><line x1="70" y1="205" x2="540" y2="205" stroke="#333" stroke-width="2" marker-end="url(#mn)"/><line x1="70" y1="205" x2="70" y2="30" stroke="#333" stroke-width="2" marker-end="url(#mn)"/><polygon points="70,205 118,75 262,75 310,205" fill="#fbf0e2" stroke="#a9631a" stroke-width="3" stroke-linejoin="round"/><line x1="70" y1="205" x2="70" y2="210" stroke="#333"/><text x="70" y="225" text-anchor="middle" font-size="13">0</text><line x1="118" y1="205" x2="118" y2="210" stroke="#333"/><text x="118" y="225" text-anchor="middle" font-size="13">0,1</text><line x1="166" y1="205" x2="166" y2="210" stroke="#333"/><text x="166" y="225" text-anchor="middle" font-size="13">0,2</text><line x1="214" y1="205" x2="214" y2="210" stroke="#333"/><text x="214" y="225" text-anchor="middle" font-size="13">0,3</text><line x1="262" y1="205" x2="262" y2="210" stroke="#333"/><text x="262" y="225" text-anchor="middle" font-size="13">0,4</text><line x1="310" y1="205" x2="310" y2="210" stroke="#333"/><text x="310" y="225" text-anchor="middle" font-size="13">0,5</text><text x="62" y="80.0" text-anchor="end" font-size="13">20</text><text x="62" y="210" text-anchor="end" font-size="13">0</text><line x1="70" y1="75.0" x2="118.0" y2="75.0" stroke="#aaa" stroke-dasharray="5 4"/><text x="520" y="225" font-size="14" font-style="italic">t (s)</text><text x="78" y="40" font-size="14" font-style="italic">F (N)</text></svg><figcaption><span class="badge own">σχήμα</span>δικό μας σχήμα · γράφημα F(t)</figcaption></figure>
+  <div class="lang-fr"><ol class="q" type="a"><li>Montrer que la variation de la quantité de mouvement est égale à l’<em>aire</em> sous la courbe, puis la calculer.</li><li>La balle est initialement au repos. Quelle est sa vitesse finale ?</li><li>La balle arrivait en fait à \(10\ \text{m/s}\) en sens <em>opposé</em> à la force. Quelle est alors sa vitesse finale (norme et sens) ?</li><li>Quelle force constante, appliquée pendant la même durée totale de \(0{,}5\ \text{s}\), produirait la même variation de quantité de mouvement ?</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Δείξε ότι η μεταβολή της ορμής ισούται με το <em>εμβαδόν</em> κάτω από την καμπύλη και υπολόγισέ την.</li><li>Η μπάλα ήταν αρχικά ακίνητη. Ποια είναι η τελική ταχύτητά της;</li><li>Η μπάλα στην πραγματικότητα έφτανε με \(10\ \text{m/s}\) σε <em>αντίθετη</em> φορά από τη δύναμη. Ποια είναι τότε η τελική ταχύτητα (μέτρο και φορά);</li><li>Ποια σταθερή δύναμη, ασκούμενη για την ίδια συνολική διάρκεια \(0{,}5\ \text{s}\), θα προκαλούσε την ίδια μεταβολή ορμής;</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(\Delta\vec p=\int\vec F\,dt\) : aire du trapèze \(=\tfrac12\cdot20\cdot0{,}1+20\cdot0{,}3+\tfrac12\cdot20\cdot0{,}1=1+6+1=8\ \text{N·s}\), donc \(\Delta p=8\ \text{kg·m/s}\).</li><li>\(v=p/m=8/0{,}4=20\ \text{m/s}\).</li><li>Axe dans le sens de la force : \(p_0=0{,}4\cdot(-10)=-4\) ; \(p_f=-4+8=+4\) ; \(v_f=4/0{,}4=+10\ \text{m/s}\) : la balle repart en sens inverse, à \(10\ \text{m/s}\).</li><li>\(F_{moy}=\Delta p/\Delta t=8/0{,}5=16\ \text{N}\).</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(\Delta\vec p=\int\vec F\,dt\): εμβαδόν τραπεζίου \(=\tfrac12\cdot20\cdot0{,}1+20\cdot0{,}3+\tfrac12\cdot20\cdot0{,}1=1+6+1=8\ \text{N·s}\), άρα \(\Delta p=8\ \text{kg·m/s}\).</li><li>\(v=p/m=8/0{,}4=20\ \text{m/s}\).</li><li>Άξονας προς τη φορά της δύναμης: \(p_0=0{,}4\cdot(-10)=-4\)· \(p_τ=-4+8=+4\)· \(v_τ=4/0{,}4=+10\ \text{m/s}\): η μπάλα επιστρέφει αντίθετα, με \(10\ \text{m/s}\).</li><li>\(F_{μ}=\Delta p/\Delta t=8/0{,}5=16\ \text{N}\).</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex5">
+  <span class="tag">Exercice 5 · Άσκηση 5 <span class="stars">★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Airbag et zone de déformation</span><span class="lang-el">Αερόσακος και ζώνη παραμόρφωσης</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Un passager de \(m=80\ \text{kg}\) roule à \(72\ \text{km/h}\) dans une voiture qui s’arrête (décélération supposée uniforme). Poids du passager : \(w=mg=800\ \text{N}\).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Ένας επιβάτης \(m=80\ \text{kg}\) κινείται με \(72\ \text{km/h}\) σε αυτοκίνητο που σταματά (ομαλά επιβραδυνόμενη κίνηση). Βάρος επιβάτη: \(w=mg=800\ \text{N}\).</div>
+  
+  <div class="lang-fr"><ol class="q" type="a"><li>Convertir \(72\ \text{km/h}\) en m/s et calculer la variation de quantité de mouvement du passager.</li><li>Cas 1 — mur rigide : le passager s’arrête en \(0{,}05\ \text{s}\). Calculer la force moyenne, la décélération et la distance parcourue pendant l’arrêt.</li><li>Cas 2 — zone de déformation + airbag : arrêt en \(0{,}2\ \text{s}\). Mêmes questions.</li><li>Exprimer chaque force en multiples du poids \(w\) et conclure.</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Μετάτρεψε τα \(72\ \text{km/h}\) σε m/s και υπολόγισε τη μεταβολή της ορμής του επιβάτη.</li><li>Περίπτωση 1 — άκαμπτος τοίχος: ο επιβάτης σταματά σε \(0{,}05\ \text{s}\). Υπολόγισε τη μέση δύναμη, την επιβράδυνση και την απόσταση που διανύει μέχρι να σταματήσει.</li><li>Περίπτωση 2 — ζώνη παραμόρφωσης + αερόσακος: σταματά σε \(0{,}2\ \text{s}\). Τα ίδια ερωτήματα.</li><li>Εξέφρασε κάθε δύναμη ως πολλαπλάσιο του βάρους \(w\) και συμπέρανε.</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(72\ \text{km/h}=72/3{,}6=20\ \text{m/s}\) ; \(\Delta p=0-80\cdot20=-1600\ \text{kg·m/s}\) (norme 1600).</li><li>\(F=\dfrac{1600}{0{,}05}=32\,000\ \text{N}\) ; \(a=\dfrac{20}{0{,}05}=400\ \text{m/s}^2\) ; \(d=\dfrac{20}{2}\cdot0{,}05=0{,}5\ \text{m}\).</li><li>\(F=\dfrac{1600}{0{,}2}=8000\ \text{N}\) ; \(a=\dfrac{20}{0{,}2}=100\ \text{m/s}^2\) ; \(d=\dfrac{20}{2}\cdot0{,}2=2\ \text{m}\).</li><li>Cas 1 : \(32\,000/800=40\,w\) ; cas 2 : \(8000/800=10\,w\). Même \(\Delta p\), mais une durée 4 fois plus longue donne une force 4 fois plus petite.</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(72\ \text{km/h}=72/3{,}6=20\ \text{m/s}\)· \(\Delta p=0-80\cdot20=-1600\ \text{kg·m/s}\) (μέτρο 1600).</li><li>\(F=\dfrac{1600}{0{,}05}=32\,000\ \text{N}\)· \(a=\dfrac{20}{0{,}05}=400\ \text{m/s}^2\)· \(d=\dfrac{20}{2}\cdot0{,}05=0{,}5\ \text{m}\).</li><li>\(F=\dfrac{1600}{0{,}2}=8000\ \text{N}\)· \(a=\dfrac{20}{0{,}2}=100\ \text{m/s}^2\)· \(d=\dfrac{20}{2}\cdot0{,}2=2\ \text{m}\).</li><li>Περίπτωση 1: \(32\,000/800=40\,w\)· περίπτωση 2: \(8000/800=10\,w\). Ίδια \(\Delta p\), αλλά τετραπλάσια διάρκεια δίνει τετράδιπλα μικρότερη δύναμη.</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex6">
+  <span class="tag">Exercice 6 · Άσκηση 6 <span class="stars">★★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Rebond oblique sur un mur</span><span class="lang-el">Λοξή κρούση σε τοίχο</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Une balle de \(m=0{,}5\ \text{kg}\) arrive sur un mur lisse avec \(v=10\ \text{m/s}\), sous un angle de \(37^\circ\) par rapport à la <em>normale</em> du mur. Le choc est élastique : la composante de la vitesse parallèle au mur ne change pas, la composante normale s’inverse. La durée du contact est \(0{,}04\ \text{s}\). On donne \(\sin37^\circ=0{,}6\) et \(\cos37^\circ=0{,}8\).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Μια μπάλα \(m=0{,}5\ \text{kg}\) πέφτει σε λείο τοίχο με \(v=10\ \text{m/s}\), υπό γωνία \(37^\circ\) ως προς την <em>κάθετο</em> του τοίχου. Η κρούση είναι ελαστική: η συνιστώσα της ταχύτητας παράλληλα στον τοίχο δεν αλλάζει, η κάθετη συνιστώσα αντιστρέφεται. Η διάρκεια επαφής είναι \(0{,}04\ \text{s}\). Δίνονται \(\sin37^\circ=0{,}6\) και \(\cos37^\circ=0{,}8\).</div>
+  <figure class="fig"><svg class="diagram" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif" role="img" aria-label="Balle rebondissant sur un mur avec un angle de 37° par rapport à la normale"><defs>
+<marker id="mr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#c0392b"/></marker>
+<marker id="mp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#7b4fa0"/></marker>
+<marker id="mn" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#1c3a5e"/></marker>
+<marker id="mt" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#0f6e6b"/></marker>
+</defs><rect x="420" y="20" width="26" height="260" fill="#e9e9e9" stroke="#333" stroke-width="2"/><line x1="446" y1="30" x2="458" y2="40" stroke="#555"/><line x1="446" y1="48" x2="458" y2="58" stroke="#555"/><line x1="446" y1="66" x2="458" y2="76" stroke="#555"/><line x1="446" y1="84" x2="458" y2="94" stroke="#555"/><line x1="446" y1="102" x2="458" y2="112" stroke="#555"/><line x1="446" y1="120" x2="458" y2="130" stroke="#555"/><line x1="446" y1="138" x2="458" y2="148" stroke="#555"/><line x1="446" y1="156" x2="458" y2="166" stroke="#555"/><line x1="446" y1="174" x2="458" y2="184" stroke="#555"/><line x1="446" y1="192" x2="458" y2="202" stroke="#555"/><line x1="446" y1="210" x2="458" y2="220" stroke="#555"/><line x1="446" y1="228" x2="458" y2="238" stroke="#555"/><line x1="446" y1="246" x2="458" y2="256" stroke="#555"/><line x1="446" y1="264" x2="458" y2="274" stroke="#555"/><line x1="40" y1="150" x2="420" y2="150" stroke="#999" stroke-dasharray="6 5"/><text x="48" y="143" font-size="13" fill="#666">normale / κάθετος</text><line x1="260" y1="30" x2="416" y2="150" stroke="#c0392b" stroke-width="3.5" marker-end="url(#mr)"/><line x1="420" y1="150" x2="260" y2="270" stroke="#0f6e6b" stroke-width="3.5" marker-end="url(#mt)"/><circle cx="250" cy="22" r="12" fill="#d8e86a" stroke="#1c3a5e" stroke-width="2"/><text x="300" y="38" font-size="14" font-weight="700" fill="#c0392b">v = 10 m/s</text><text x="250" y="288" font-size="14" font-weight="700" fill="#0f6e6b" text-anchor="end">v' (après / μετά)</text><path d="M365,150 A55,55 0 0 0 376,117" fill="none" stroke="#555" stroke-width="1.5"/><text x="338" y="133" font-size="14" font-style="italic">37°</text></svg><figcaption><span class="badge own">σχήμα</span>δικό μας σχήμα · λοξή κρούση</figcaption></figure>
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer les composantes normale et parallèle de la vitesse avant le choc.</li><li>Donner les composantes après le choc et la norme de la vitesse finale.</li><li>Calculer \(\Delta\vec p\) (norme, direction, sens).</li><li>Calculer la force moyenne exercée par le mur sur la balle.</li><li>Si la balle arrivait perpendiculairement au mur avec la même vitesse, que vaudraient \(\Delta p\) et \(F\) ? Comparer.</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε τις κάθετη και παράλληλη συνιστώσες της ταχύτητας πριν την κρούση.</li><li>Δώσε τις συνιστώσες μετά την κρούση και το μέτρο της τελικής ταχύτητας.</li><li>Υπολόγισε τη \(\Delta\vec p\) (μέτρο, διεύθυνση, φορά).</li><li>Υπολόγισε τη μέση δύναμη που ασκεί ο τοίχος στη μπάλα.</li><li>Αν η μπάλα έφτανε κάθετα στον τοίχο με την ίδια ταχύτητα, πόσες θα ήταν οι \(\Delta p\) και \(F\); Σύγκρινε.</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(v_n=10\cos37^\circ=8\ \text{m/s}\) ; \(v_t=10\sin37^\circ=6\ \text{m/s}\).</li><li>\(v'_n=-8\ \text{m/s}\) ; \(v'_t=6\ \text{m/s}\) ; \(v'=\sqrt{8^2+6^2}=10\ \text{m/s}\) (même norme).</li><li>\(\Delta p_n=m(v'_n-v_n)=0{,}5\cdot(-8-8)=-8\ \text{kg·m/s}\) ; \(\Delta p_t=0\). Norme \(8\ \text{kg·m/s}\), <strong>perpendiculaire au mur</strong>, dirigée du mur vers la balle.</li><li>\(F=\dfrac{8}{0{,}04}=200\ \text{N}\) (normale au mur).</li><li>Choc perpendiculaire : \(\Delta p=2mv=2\cdot0{,}5\cdot10=10\ \text{kg·m/s}\), \(F=10/0{,}04=250\ \text{N}\) : plus grande, car seule la composante normale compte (\(2mv\cos\theta\)).</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(v_κ=10\cos37^\circ=8\ \text{m/s}\)· \(v_π=10\sin37^\circ=6\ \text{m/s}\).</li><li>\(v'_κ=-8\ \text{m/s}\)· \(v'_π=6\ \text{m/s}\)· \(v'=\sqrt{8^2+6^2}=10\ \text{m/s}\) (ίδιο μέτρο).</li><li>\(\Delta p_κ=m(v'_κ-v_κ)=0{,}5\cdot(-8-8)=-8\ \text{kg·m/s}\)· \(\Delta p_π=0\). Μέτρο \(8\ \text{kg·m/s}\), <strong>κάθετα στον τοίχο</strong>, με φορά από τον τοίχο προς τη μπάλα.</li><li>\(F=\dfrac{8}{0{,}04}=200\ \text{N}\) (κάθετα στον τοίχο).</li><li>Κάθετη κρούση: \(\Delta p=2mv=2\cdot0{,}5\cdot10=10\ \text{kg·m/s}\), \(F=10/0{,}04=250\ \text{N}\): μεγαλύτερη, γιατί μετράει μόνο η κάθετη συνιστώσα (\(2mv\cos\theta\)).</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex7">
+  <span class="tag">Exercice 7 · Άσκηση 7 <span class="stars">★★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Une balle qui rebondit</span><span class="lang-el">Μια μπάλα που αναπηδά</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Une balle de \(m=2\ \text{kg}\) est lâchée sans vitesse initiale d’une hauteur de \(5\ \text{m}\), rebondit sur le sol et remonte à \(1{,}25\ \text{m}\). Le contact avec le sol dure \(0{,}05\ \text{s}\). Poids : \(w=mg=20\ \text{N}\). On néglige l’air ; axe \(y\) vers le haut.</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Μια μπάλα \(m=2\ \text{kg}\) αφήνεται χωρίς αρχική ταχύτητα από ύψος \(5\ \text{m}\), αναπηδά στο έδαφος και ανεβαίνει σε ύψος \(1{,}25\ \text{m}\). Η επαφή με το έδαφος διαρκεί \(0{,}05\ \text{s}\). Βάρος: \(w=mg=20\ \text{N}\). Αγνόησε τον αέρα· άξονας \(y\) προς τα πάνω.</div>
+  
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer la vitesse juste avant et juste après le choc (TEC ou conservation de l’énergie).</li><li>Calculer la variation de quantité de mouvement \(\Delta p_y\) de la balle.</li><li>Calculer la force résultante moyenne, puis la force moyenne exercée par le sol (attention au poids !).</li><li>Quelle fraction de l’énergie mécanique est perdue au rebond ?</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε την ταχύτητα ακριβώς πριν και ακριβώς μετά την κρούση (ΘΜΚΕ ή διατήρηση ενέργειας).</li><li>Υπολόγισε τη μεταβολή ορμής \(\Delta p_y\) της μπάλας.</li><li>Υπολόγισε τη μέση συνισταμένη δύναμη και μετά τη μέση δύναμη του εδάφους (πρόσεξε το βάρος!).</li><li>Ποιο κλάσμα της μηχανικής ενέργειας χάνεται στην αναπήδηση;</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>Avant : \(\tfrac12mv^2=mgh\Rightarrow v=\sqrt{2\cdot10\cdot5}=10\ \text{m/s}\) (vers le bas : \(v_y=-10\)). Après : \(v'=\sqrt{2\cdot10\cdot1{,}25}=5\ \text{m/s}\) (\(v'_y=+5\)).</li><li>\(\Delta p_y=m(v'_y-v_y)=2\cdot(5-(-10))=+30\ \text{kg·m/s}\) (vers le haut).</li><li>\(F_{res}=\dfrac{30}{0{,}05}=600\ \text{N}\) vers le haut. Or \(F_{res}=F_{sol}-w\) : \(F_{sol}=600+20=\mathbf{620\ N}\).</li><li>\(E_{avant}=\tfrac12\cdot2\cdot10^2=100\ \text{J}\) ; \(E_{après}=\tfrac12\cdot2\cdot5^2=25\ \text{J}\) : perte de \(75\ \text{J}\), soit <strong>75 %</strong>.</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>Πριν: \(\tfrac12mv^2=mgh\Rightarrow v=\sqrt{2\cdot10\cdot5}=10\ \text{m/s}\) (προς τα κάτω: \(v_y=-10\)). Μετά: \(v'=\sqrt{2\cdot10\cdot1{,}25}=5\ \text{m/s}\) (\(v'_y=+5\)).</li><li>\(\Delta p_y=m(v'_y-v_y)=2\cdot(5-(-10))=+30\ \text{kg·m/s}\) (προς τα πάνω).</li><li>\(F_{ολ}=\dfrac{30}{0{,}05}=600\ \text{N}\) προς τα πάνω. Όμως \(F_{ολ}=F_{εδ}-w\): \(F_{εδ}=600+20=\mathbf{620\ N}\).</li><li>\(E_{πριν}=\tfrac12\cdot2\cdot10^2=100\ \text{J}\)· \(E_{μετά}=\tfrac12\cdot2\cdot5^2=25\ \text{J}\): απώλεια \(75\ \text{J}\), δηλαδή <strong>75 %</strong>.</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex8">
+  <span class="tag">Exercice 8 · Άσκηση 8 <span class="stars">★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Même force de freinage, deux vitesses</span><span class="lang-el">Ίδια δύναμη πέδησης, δύο ταχύτητες</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Une voiture de \(m=1000\ \text{kg}\) freine avec une force constante \(F=5000\ \text{N}\) jusqu’à l’arrêt.</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Ένα αυτοκίνητο \(m=1000\ \text{kg}\) φρενάρει με σταθερή δύναμη \(F=5000\ \text{N}\) μέχρι να σταματήσει.</div>
+  
+  <div class="lang-fr"><ol class="q" type="a"><li>Vitesse initiale \(20\ \text{m/s}\) : calculer la durée et la distance de freinage.</li><li>Même question pour une vitesse initiale de \(40\ \text{m/s}\).</li><li>Comparer : par quel facteur la durée est-elle multipliée quand la vitesse double ? Et la distance ? Justifier avec \(\Delta p=F\Delta t\) et avec le TEC.</li><li>Vérifier la distance du cas 1 avec la cinématique (\(d=\tfrac{v}{2}\,\Delta t\)).</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Αρχική ταχύτητα \(20\ \text{m/s}\): υπολόγισε τη διάρκεια και την απόσταση πέδησης.</li><li>Το ίδιο για αρχική ταχύτητα \(40\ \text{m/s}\).</li><li>Σύγκρινε: με ποιον παράγοντα πολλαπλασιάζεται η διάρκεια όταν διπλασιάζεται η ταχύτητα; Και η απόσταση; Αιτιολόγησε με \(\Delta p=F\Delta t\) και με το ΘΜΚΕ.</li><li>Επαλήθευσε την απόσταση της περίπτωσης 1 με την κινηματική (\(d=\tfrac{v}{2}\,\Delta t\)).</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(p=1000\cdot20=20\,000\) ; \(\Delta t=p/F=20\,000/5000=4\ \text{s}\). \(E_c=\tfrac12\cdot1000\cdot20^2=200\,000\ \text{J}\) ; \(d=E_c/F=40\ \text{m}\).</li><li>\(p=40\,000\Rightarrow\Delta t=8\ \text{s}\) ; \(E_c=800\,000\ \text{J}\Rightarrow d=160\ \text{m}\).</li><li>\(\Delta t\propto p\propto v\) : durée <strong>×2</strong> ; \(d\propto E_c\propto v^2\) : distance <strong>×4</strong>.</li><li>\(d=\dfrac{20}{2}\cdot4=40\ \text{m}\) ✓.</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(p=1000\cdot20=20\,000\)· \(\Delta t=p/F=20\,000/5000=4\ \text{s}\). \(E_κ=\tfrac12\cdot1000\cdot20^2=200\,000\ \text{J}\)· \(d=E_κ/F=40\ \text{m}\).</li><li>\(p=40\,000\Rightarrow\Delta t=8\ \text{s}\)· \(E_κ=800\,000\ \text{J}\Rightarrow d=160\ \text{m}\).</li><li>\(\Delta t\propto p\propto v\): διάρκεια <strong>×2</strong>· \(d\propto E_κ\propto v^2\): απόσταση <strong>×4</strong>.</li><li>\(d=\dfrac{20}{2}\cdot4=40\ \text{m}\) ✓.</li></ol></div>
+  </details>
+</div>
+<div class="exercise" id="ex9">
+  <span class="tag">Exercice 9 · Άσκηση 9 <span class="stars">★★★</span></span>
+  <h3 style="margin:2px 0 8px"><span class="lang-fr">Plan incliné : impulsions vectorielles</span><span class="lang-el">Κεκλιμένο επίπεδο: διανυσματικές ωθήσεις</span></h3>
+  <div class="data lang-fr"><strong>Données :</strong> Un bloc de \(m=2\ \text{kg}\) est lâché sans vitesse sur un plan incliné <em>lisse</em> de \(37^\circ\) et glisse pendant \(\Delta t=5\ \text{s}\). Poids \(w=mg=20\ \text{N}\). On donne \(\sin37^\circ=0{,}6\) et \(\cos37^\circ=0{,}8\).</div>
+  <div class="data lang-el"><strong>Δεδομένα:</strong> Ένα σώμα \(m=2\ \text{kg}\) αφήνεται χωρίς ταχύτητα σε <em>λείο</em> κεκλιμένο επίπεδο \(37^\circ\) και ολισθαίνει για \(\Delta t=5\ \text{s}\). Βάρος \(w=mg=20\ \text{N}\). Δίνονται \(\sin37^\circ=0{,}6\) και \(\cos37^\circ=0{,}8\).</div>
+  <figure class="fig"><svg class="diagram" viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif" role="img" aria-label="Plan incliné de 37° : impulsions du poids et de la réaction normale"><defs>
+<marker id="mr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#c0392b"/></marker>
+<marker id="mp" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#7b4fa0"/></marker>
+<marker id="mn" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#1c3a5e"/></marker>
+<marker id="mt" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0L12,6L0,12z" fill="#0f6e6b"/></marker>
+</defs><polygon points="40,330 440,330 440,30" fill="#eef2f6" stroke="#1c3a5e" stroke-width="2.5"/><path d="M100,330 A60,60 0 0 0 88,294" fill="none" stroke="#555" stroke-width="1.5"/><text x="106" y="320" font-size="14" font-style="italic">37°</text><g transform="translate(224,192) rotate(-36.9)"><rect x="-26" y="-34" width="52" height="34" fill="#dbe8f7" stroke="#1c3a5e" stroke-width="2.5"/><text x="0" y="-12" text-anchor="middle" font-size="13" font-weight="700" fill="#1c3a5e">2 kg</text></g><line x1="234" y1="178" x2="234" y2="278" stroke="#c0392b" stroke-width="3.5" marker-end="url(#mr)"/><text x="242" y="278" font-size="14" font-weight="700" fill="#c0392b">w</text><line x1="234" y1="178" x2="186" y2="114" stroke="#0f6e6b" stroke-width="3.5" marker-end="url(#mt)"/><text x="168" y="108" font-size="14" font-weight="700" fill="#0f6e6b">N</text><text x="40" y="30" font-size="14" fill="#444">sin 37° = 0,6 · cos 37° = 0,8</text></svg><figcaption><span class="badge own">σχήμα</span>δικό μας σχήμα · κεκλιμένο επίπεδο 37°</figcaption></figure>
+  <div class="lang-fr"><ol class="q" type="a"><li>Calculer la norme de la force résultante et l’accélération du bloc.</li><li>Calculer la variation de quantité de mouvement \(\Delta p\) pendant \(5\ \text{s}\), puis la vitesse atteinte.</li><li>Calculer l’impulsion du poids \(w\,\Delta t\) et celle de la réaction normale \(N\,\Delta t\) (avec \(N=w\cos37^\circ\)).</li><li>Vérifier que l’impulsion du poids est la somme vectorielle de l’impulsion de \(\vec N\) et de \(\Delta\vec p\) (triangle rectangle) et expliquer pourquoi \(\Delta\vec p\) est parallèle au plan.</li></ol></div>
+  <div class="lang-el"><ol class="q" type="a"><li>Υπολόγισε το μέτρο της συνισταμένης δύναμης και την επιτάχυνση του σώματος.</li><li>Υπολόγισε τη μεταβολή ορμής \(\Delta p\) σε \(5\ \text{s}\) και την ταχύτητα που αποκτά.</li><li>Υπολόγισε την ώθηση του βάρους \(w\,\Delta t\) και της κάθετης αντίδρασης \(N\,\Delta t\) (με \(N=w\cos37^\circ\)).</li><li>Έλεγξε ότι η ώθηση του βάρους είναι το διανυσματικό άθροισμα της ώθησης της \(\vec N\) και της \(\Delta\vec p\) (ορθογώνιο τρίγωνο) και εξήγησε γιατί η \(\Delta\vec p\) είναι παράλληλη στο επίπεδο.</li></ol></div>
+  <details class="answer"><summary>Απαντήσεις / Réponses</summary>
+    <div class="lang-fr"><ol class="q" type="a"><li>\(F_{res}=w\sin37^\circ=20\cdot0{,}6=12\ \text{N}\) (le long du plan) ; \(a=F_{res}/m=6\ \text{m/s}^2\).</li><li>\(\Delta p=F_{res}\Delta t=12\cdot5=60\ \text{kg·m/s}\) ; \(v=\Delta p/m=30\ \text{m/s}\) (départ du repos).</li><li>\(w\,\Delta t=20\cdot5=100\ \text{N·s}\) (verticale) ; \(N=20\cdot0{,}8=16\ \text{N}\), \(N\,\Delta t=80\ \text{N·s}\) (perpendiculaire au plan).</li><li>Triangle rectangle de côtés \(60\), \(80\), \(100\) : \(100^2=60^2+80^2\) ✓. La composante de l’impulsion du poids perpendiculaire au plan (\(100\cos37^\circ=80\)) est exactement compensée par celle de \(\vec N\) : il ne reste que la composante parallèle (\(100\sin37^\circ=60\)) \(=\Delta p\). Le bloc ne quitte pas le plan.</li></ol></div>
+    <div class="lang-el"><ol class="q" type="a"><li>\(F_{ολ}=w\sin37^\circ=20\cdot0{,}6=12\ \text{N}\) (κατά μήκος του επιπέδου)· \(a=F_{ολ}/m=6\ \text{m/s}^2\).</li><li>\(\Delta p=F_{ολ}\Delta t=12\cdot5=60\ \text{kg·m/s}\)· \(v=\Delta p/m=30\ \text{m/s}\) (ξεκινά από ηρεμία).</li><li>\(w\,\Delta t=20\cdot5=100\ \text{N·s}\) (κατακόρυφη)· \(N=20\cdot0{,}8=16\ \text{N}\), \(N\,\Delta t=80\ \text{N·s}\) (κάθετη στο επίπεδο).</li><li>Ορθογώνιο τρίγωνο με πλευρές \(60\), \(80\), \(100\): \(100^2=60^2+80^2\) ✓. Η συνιστώσα της ώθησης του βάρους κάθετα στο επίπεδο (\(100\cos37^\circ=80\)) αντισταθμίζεται ακριβώς από την ώθηση της \(\vec N\)· μένει μόνο η παράλληλη συνιστώσα (\(100\sin37^\circ=60\)) \(=\Delta p\). Το σώμα δεν αποχωρίζεται το επίπεδο.</li></ol></div>
+  </details>
+</div>
+</section>
+</main>
+<footer>Εργασία — Κεφάλαιο 2 §3 Ορμή (Physique 2CB/2CC) · Νέο Επίκεντρο</footer>
+<script>
+  const buttons = document.querySelectorAll('.lang-toggle button[data-mode]');
+  buttons.forEach(btn => btn.addEventListener('click', () => { buttons.forEach(b => b.classList.remove('active')); btn.classList.add('active'); document.body.classList.remove('show-fr','show-el','show-both'); document.body.classList.add('show-' + btn.dataset.mode); }));
+  const tg = document.getElementById('toggleAll'); let allOpen = false;
+  tg.addEventListener('click', () => { allOpen = !allOpen; document.querySelectorAll('details.answer').forEach(d => d.open = allOpen); tg.textContent = allOpen ? 'Απόκρυψη απαντήσεων' : 'Όλες οι απαντήσεις'; });
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details.answer').forEach(d => d.open = true));
+</script>
+</body></html>
