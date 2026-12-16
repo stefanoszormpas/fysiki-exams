@@ -114,7 +114,7 @@
           },
           {
             id: "b5", type: "numeric", topic: TOP.coll, diff: 3, unit: "s",
-            stem: { fr: R`<b>1.5</b> Calculer la durée du glissement jusqu’à l’arrêt.`, el: R`<b>1.5</b> Να υπολογίσεις τη διάρκεια της ολίσθησης μέχρι να σταματήσουν.` },
+            stem: { fr: R`<b>1.5</b> (Cinématique) Calculer la durée du glissement jusqu’à l’arrêt.`, el: R`<b>1.5</b> (Κινηματική) Να υπολογίσεις τη διάρκεια της ολίσθησης μέχρι να σταματήσουν.` },
             answer: 0.8155, tol: 0.02,
             explain: { fr: R`\(a=-\mu g\), donc \(t=\dfrac{v'}{\mu g}=\dfrac{2{,}4}{0{,}30\cdot9{,}81}\approx0{,}816\ \text{s}\).`, el: R`\(a=-\mu g\), άρα \(t=\dfrac{v'}{\mu g}=\dfrac{2{,}4}{0{,}30\cdot9{,}81}\approx0{,}816\ \text{s}\).` }
           }
@@ -127,8 +127,8 @@
           {
             id: "c1", type: "numeric", topic: TOP.prob, diff: 2, unit: "m/s", figure: () => FIG2,
             stem: {
-              fr: R`<b>Exercice 2.</b> Un bloc A de masse \(m_A=2{,}0\ \text{kg}\) est lâché sans vitesse initiale du haut d’un rail lisse, à la hauteur \(h=1{,}5\ \text{m}\) au-dessus d’une table horizontale lisse. En bas, il heurte de plein fouet un bloc B de masse \(m_B=4{,}0\ \text{kg}\), au repos ; le choc est parfaitement élastique. Le bloc B quitte ensuite le bord de la table, situé à \(H=1{,}00\ \text{m}\) au-dessus du sol. On donne \(g=9{,}81\ \text{m/s}^2\).<br>` + NOTE.fr + R`<br><b>2.1</b> Calculer la vitesse \(v_A\) de A juste avant le choc.`,
-              el: R`<b>Άσκηση 2.</b> Ένα σώμα Α μάζας \(m_A=2{,}0\ \text{kg}\) αφήνεται χωρίς αρχική ταχύτητα από την κορυφή λείας ράγας, σε ύψος \(h=1{,}5\ \text{m}\) πάνω από οριζόντιο λείο τραπέζι. Κάτω χτυπά μετωπικά ένα σώμα Β μάζας \(m_B=4{,}0\ \text{kg}\) που ηρεμεί· η κρούση είναι τέλεια ελαστική. Το Β φεύγει στη συνέχεια από το άκρο του τραπεζιού, που βρίσκεται σε ύψος \(H=1{,}00\ \text{m}\) πάνω από το έδαφος. Δίνεται \(g=9{,}81\ \text{m/s}^2\).<br>` + NOTE.el + R`<br><b>2.1</b> Να υπολογίσεις την ταχύτητα \(v_A\) του Α αμέσως πριν την κρούση.`
+              fr: R`<b>Exercice 2.</b> Un bloc A de masse \(m_A=2{,}0\ \text{kg}\) est lâché sans vitesse initiale du haut d’un rail lisse, à la hauteur \(h=1{,}5\ \text{m}\) au-dessus d’une table horizontale lisse. En bas, il heurte de plein fouet un bloc B de masse \(m_B=4{,}0\ \text{kg}\), au repos ; le choc est parfaitement élastique. Le bloc B quitte ensuite le bord de la table, situé à \(H=1{,}00\ \text{m}\) au-dessus du sol. On donne \(g=9{,}81\ \text{m/s}^2\).<br>` + NOTE.fr + R`<br><b>2.1</b> (TEC) Calculer la vitesse \(v_A\) de A juste avant le choc.`,
+              el: R`<b>Άσκηση 2.</b> Ένα σώμα Α μάζας \(m_A=2{,}0\ \text{kg}\) αφήνεται χωρίς αρχική ταχύτητα από την κορυφή λείας ράγας, σε ύψος \(h=1{,}5\ \text{m}\) πάνω από οριζόντιο λείο τραπέζι. Κάτω χτυπά μετωπικά ένα σώμα Β μάζας \(m_B=4{,}0\ \text{kg}\) που ηρεμεί· η κρούση είναι τέλεια ελαστική. Το Β φεύγει στη συνέχεια από το άκρο του τραπεζιού, που βρίσκεται σε ύψος \(H=1{,}00\ \text{m}\) πάνω από το έδαφος. Δίνεται \(g=9{,}81\ \text{m/s}^2\).<br>` + NOTE.el + R`<br><b>2.1</b> (ΘΜΚΕ) Να υπολογίσεις την ταχύτητα \(v_A\) του Α αμέσως πριν την κρούση.`
             },
             answer: 5.4249, tol: 0.02,
             explain: { fr: R`\(\tfrac12m_Av_A^2=m_Agh\Rightarrow v_A=\sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot1{,}5}\approx5{,}42\ \text{m/s}\).`, el: R`\(\tfrac12m_Av_A^2=m_Agh\Rightarrow v_A=\sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot1{,}5}\approx5{,}42\ \text{m/s}\).` }
@@ -147,13 +147,13 @@
           },
           {
             id: "c4", type: "numeric", topic: TOP.prob, diff: 3, unit: "m",
-            stem: { fr: R`<b>2.4</b> À quelle hauteur maximale \(h'\) (au-dessus de la table) A remonte-t-il sur le rail lisse après le choc ?`, el: R`<b>2.4</b> Σε ποιο μέγιστο ύψος \(h'\) (πάνω από το τραπέζι) ανεβαίνει το Α στη λεία ράγα μετά την κρούση;` },
+            stem: { fr: R`<b>2.4</b> (TEC) À quelle hauteur maximale \(h'\) (au-dessus de la table) A remonte-t-il sur le rail lisse après le choc ?`, el: R`<b>2.4</b> (ΘΜΚΕ) Σε ποιο μέγιστο ύψος \(h'\) (πάνω από το τραπέζι) ανεβαίνει το Α στη λεία ράγα μετά την κρούση;` },
             answer: 0.1667, tol: 0.02,
             explain: { fr: R`\(h'=\dfrac{v_A'^2}{2g}=\dfrac{h}{9}\approx0{,}167\ \text{m}\).`, el: R`\(h'=\dfrac{v_A'^2}{2g}=\dfrac{h}{9}\approx0{,}167\ \text{m}\).` }
           },
           {
             id: "c5", type: "numeric", topic: TOP.prob, diff: 3, unit: "m",
-            stem: { fr: R`<b>2.5</b> Calculer la distance horizontale \(x\) entre le bord de la table et le point d’impact de B au sol.`, el: R`<b>2.5</b> Να υπολογίσεις την οριζόντια απόσταση \(x\) από το άκρο του τραπεζιού μέχρι το σημείο πρόσκρουσης του Β στο έδαφος.` },
+            stem: { fr: R`<b>2.5</b> (Cinématique) Calculer la distance horizontale \(x\) entre le bord de la table et le point d’impact de B au sol.`, el: R`<b>2.5</b> (Κινηματική) Να υπολογίσεις την οριζόντια απόσταση \(x\) από το άκρο του τραπεζιού μέχρι το σημείο πρόσκρουσης του Β στο έδαφος.` },
             answer: 1.633, tol: 0.02,
             explain: { fr: R`Tir horizontal : \(t=\sqrt{2H/g}\approx0{,}452\ \text{s}\), \(x=v'_Bt\approx3{,}62\cdot0{,}452\approx1{,}63\ \text{m}\).`, el: R`Οριζόντια βολή: \(t=\sqrt{2H/g}\approx0{,}452\ \text{s}\), \(x=v'_Bt\approx3{,}62\cdot0{,}452\approx1{,}63\ \text{m}\).` }
           },
